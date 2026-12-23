@@ -9,7 +9,7 @@ class Literal(Value, Generic[T], parse=False):
 	A class used to represent a value that has a piece of data associated
 	with it.
 
-	Thi sis not meant to be initialized directly, and instead the
+	This is not meant to be initialized directly, and instead the
 	subclasses of it should be used.
 	"""
 

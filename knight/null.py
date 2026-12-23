@@ -6,21 +6,21 @@ import re
 class Null(Literal[None]):
 	""" Used to represent the null class. """
 
-	_REGEX = re.compile(r'N[A-Z]*')
+	REGEX = re.compile(r'N[A-Z]*')
 
 	@classmethod
 	def parse(cls, stream: Stream) -> Optional[Null]:
 		""" Returns `Null` if the stream starts with `N`. """
 
-		return cls() if stream.matches(Null._REGEX) else None
+		return cls() if stream.matches(Null.REGEX) else None
 
 	def __init__(self):
 		"""
 		Creates a new Null.
 
 		Note that this is overloaded because `Literal` expects an argument
-		for `data`, but `null` should be constructible without specifying
-		the `data` field, so this does that for us.
+		for `data`, but `null` should be able to be constructed without
+		specifying the `data` field, so this does that for us.
 		"""
 		super().__init__(None)
 

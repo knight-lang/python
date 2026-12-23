@@ -20,7 +20,7 @@ class Boolean(Literal[bool]):
 		return 'true' if self else 'false'
 
 	def __iter__(self):
-		""" Returns `"true"` when true and `"false"` when false. """
+		""" Returns just `self` if its true, otherwise nothing. """
 		if self:
 			yield self
 

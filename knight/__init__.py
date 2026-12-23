@@ -5,13 +5,15 @@ from knight.value import Value
 from knight.literal import Literal
 from knight.null import Null
 from knight.boolean import Boolean
-from knight.number import Number
+from knight.integer import Integer
 from knight.string import String
 from knight.variable import Variable
-from knight.array import Array
+from knight.list import List
 from knight.function import Function
 
 def run(stream: str) -> Value:
+	""" run parses `stream` as a Knight program, then executes it. """
+
 	value = Value.parse(Stream(stream))
 
 	if value is None:

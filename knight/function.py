@@ -1,7 +1,7 @@
 from __future__ import annotations
 from knight import Value, Stream, ParseError, RunError, \
-                   Variable, Boolean, Null, String, Number, Array
-from typing import Optional, Dict, List, Callable
+                   Variable, Boolean, Null, String, Integer, List
+from typing import Optional, Dict, Callable
 from random import randint
 
 import re
@@ -80,9 +80,9 @@ def prompt() -> String:
 	return String(line)
 
 @register()
-def random() -> Number:
+def random() -> Integer:
 	""" Returns a random number from 0 through 0xffff_ffff. """
-	return Number(randint(0, 0xffff_ffff))
+	return Integer(randint(0, 0xffff_ffff))
 
 @register()
 def eval_(text: Value) -> Value:
@@ -122,9 +122,9 @@ def not_(arg: Value) -> Boolean:
 	return Boolean(not arg)
 
 @register()
-def length(arg: Value) -> Number:
+def length(arg: Value) -> Integer:
 	""" Gets the length of its argument. """
-	return Number(len(list(arg)))
+	return Integer(len(list(arg)))
 
 @register()
 def dump(arg: Value) -> Value:
@@ -153,43 +153,43 @@ def output(arg: Value) -> Null:
 	return Null()
 
 @register('~')
-def negate(arg: Value) -> Number:
+def negate(arg: Value) -> Integer:
 	# """
 	# Prints `arg` to stdout with a trailing newline.
 
 	# If `arg` ends with a `\\`, the newline is omitted and the slash is
 	# removed.
 	# """
-	return Number(-int(arg))
+	return Integer(-int(arg))
 
 @register(',')
-def box(arg: Value) -> Array:
+def box(arg: Value) -> List:
 	# """
 	# Prints `arg` to stdout with a trailing newline.
 
 	# If `arg` ends with a `\\`, the newline is omitted and the slash is
 	# removed.
 	# """
-	return Array([arg.run()])
+	return List([arg.run()])
 
 @register('[')
 def head(arg: Value) -> Value:
 	if isinstance(ran := arg.run(), String):
 		return String(str(ran)[0])
 	else:
-		return Array(list(ran)[0])
+		return List(list(ran)[0])
 
 @register(']')
 def tail(arg: Value) -> Value:
 	if isinstance(ran := arg.run(), String):
 		return String(str(ran)[1:])
 	else:
-		return Array(list(ran)[1:])
+		return List(list(ran)[1:])
 
 @register('A')
 def ascii(arg: Value) -> Value:
 	if isinstance(ran := arg.run(), String):
-		return Number(ord(ran.data[0]))
+		return Integer(ord(ran.data[0]))
 	else:
 		return String(chr(ran.data))
 

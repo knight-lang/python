@@ -3,8 +3,6 @@ from knight import Value, Stream, RunError
 from typing import Optional, Dict
 import re
 
-_ENV: Dict[str, Value] = {}
-
 class Variable(Value):
 	"""
 	Represents an Variable within Knight.
@@ -14,6 +12,8 @@ class Variable(Value):
 	"""
 
 	REGEX: re.Pattern = re.compile(r'[a-z_][a-z0-9_]*')
+	_ENV: Dict[str, Value] = {}
+
 	name: str
 
 	@classmethod
@@ -44,9 +44,9 @@ class Variable(Value):
 		If the Variable has not been assigned yet (cf `assign`), then a
 		`RunError` will be raised.
 		"""
-		if self.name not in _ENV:
+		if self.name not in Variable._ENV:
 			raise RunError(f"unknown Variable '{self.name}'")
-		return _ENV[self.name]
+		return Variable._ENV[self.name]
 
 	def assign(self, value: Value):
 		"""
@@ -54,4 +54,4 @@ class Variable(Value):
 
 		Any previously associated value with this Variable is discarded.
 		"""
-		_ENV[self.name] = value
+		Variable._ENV[self.name] = value

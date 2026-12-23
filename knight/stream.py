@@ -18,7 +18,7 @@ class Stream():
 		return bool(self.source)
 
 	def strip(self) -> None:
-		""" Removes all leading whitespace and quotes """
+		""" Removes all leading whitespace and comments """
 		self.matches(Stream.WHITESPACE)
 
 	def peek(self) -> Optional[str]:
